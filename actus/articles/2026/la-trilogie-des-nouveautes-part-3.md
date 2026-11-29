@@ -96,3 +96,6 @@ related_articles:
 <p>
   Par défaut, votre profil est privé. 
 </p>
+<div class="article-image">
+  <img src="/pics/actus/articles/2026/pics/public-profile.webp" alt="Image d'illustration - Profil public de Perspikative (exemple)" loading="lazy">
+</div>
