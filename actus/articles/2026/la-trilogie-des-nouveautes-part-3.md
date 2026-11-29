@@ -89,7 +89,10 @@ related_articles:
   <img src="/pics/actus/articles/2026/pics/profile-liked-artworks.webp" alt="Image d'illustration - Galerie d'œuvres likées sur le profil" loading="lazy">
 </div>
 <p>
-  En plus de cette fonctionnalité plutôt cool, dans la section <a href="/profile#account" target="_blank">compte</a> vous pouvez retrouver l'email que vous avez utilisé pour vous connecter, et entre autre votre ID Perspikative. Une section Sécurité arrive prochainement, et la section Confidentialité vous permet de décider de rendre votre profil public...
+  En plus de cette fonctionnalité plutôt cool, dans la section <a href="/profile#account" target="_blank">compte</a> vous pouvez retrouver l'email que vous avez utilisé pour vous connecter, et entre autre votre ID Perspikative. Une section <a href="/profile#security" target="_blank">Sécurité</a> arrive prochainement, et la section <a href="/profile#privacy" target="_blank">Confidentialité</a> vous permet de rendre votre profil public...
 </p>
 
-<p><strong>3. Vos p'tits favoris</strong></p>
+<p><strong>3. Public ou privé ?</strong></p>
+<p>
+  Par défaut, votre profil est privé. 
+</p>
