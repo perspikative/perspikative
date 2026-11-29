@@ -94,6 +94,9 @@ related_articles:
 
 <p><strong>3. Public ou privé ?</strong></p>
 <p>
+  Les profils publics sont faits pour mettre en valeur votre présence sur Internet. Perspikative réunis de nombreux créatifs et artistes, et cette fonctionnalité, encore prématurée, vous permettra de mettre en avant vos réseaux sociaux sur Internet dans le futur. 
+</p>
+<p>
   Par défaut, votre profil est privé. Cette section vous permet de choisir si vous souhaitez la garder privé ou le rendre public. Si il est public, aucune information personnelle vulnérable n'est visible par d'autres. Seuls le nom d'utilisateur, le nom affiché, la photo de profil, la bio et votre date d'inscription sont publiques. Votre adresse mail n'est pas visible (et ne peut pas l'être, à moins que vous la mettiez en bio).
 </p>
 <p>
