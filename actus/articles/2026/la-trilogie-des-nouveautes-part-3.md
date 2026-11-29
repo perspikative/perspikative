@@ -94,8 +94,19 @@ related_articles:
 
 <p><strong>3. Public ou privé ?</strong></p>
 <p>
-  Par défaut, votre profil est privé. 
+  Par défaut, votre profil est privé. Cette section vous permet de choisir si vous souhaitez la garder privé ou le rendre public. Si il est public, aucune information personnelle vulnérable n'est visible par d'autres. Seuls le nom d'utilisateur, le nom affiché, la photo de profil, la bio et votre date d'inscription sont publiques. Votre adresse mail n'est pas visible (et ne peut pas l'être, à moins que vous la mettiez en bio).
+</p>
+<p>
+  Voici un exemple de profil public sur Perspikative : 
 </p>
 <div class="article-image">
   <img src="/pics/actus/articles/2026/pics/public-profile.webp" alt="Image d'illustration - Profil public de Perspikative (exemple)" loading="lazy">
 </div>
+
+<p><strong>Épilogue</strong></p>
+<p>
+  Cet évènement a complètement changé la vision du site. Je n'ai jamais apporté d'aussi grosses mises à jour d'un seul coup sur le site. Et même si ça a demandé de nooooombreuses heures de travail, si c'était à refaire je le referai. Merci de l'intêret porté à toutes ces nouveautés pour le site, vos retours me sont précieux. Je vous cook déjà d'autres choses, vous inquiétez pas. Je vous dis à très bientôt,
+</p>
+<p>
+  — Perspikative 
+</p>
