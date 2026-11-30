@@ -1,4 +1,4 @@
-const CACHE_NAME = 'perspikative-v1.7.1';
+const CACHE_NAME = 'perspikative-v1.7.3';
 
 const PRECACHE_ASSETS = [
   '/',
