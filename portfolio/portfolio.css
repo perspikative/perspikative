@@ -520,6 +520,70 @@
 
 
 
+/* ═══ HALO LUMINEUX AUTOUR DU DESSIN (LIGHTBOX) ═══ */
+.lightbox-left {
+  position: relative;
+  /* Laisse le flou déborder du cadre au lieu de le couper.
+     Si l'image reste coupée malgré ça, c'est qu'un parent
+     (.lightbox-window / .lightbox-top-row dans style.css) a aussi
+     un overflow: hidden à desserrer de la même façon. */
+  overflow: visible;
+}
+
+/* Le halo est la photo elle-même, calée exactement sur le rectangle réel
+   de #lightbox-img (largeur/hauteur/position posées en JS, cf.
+   lightbox-halo.js) — indispensable puisque les dessins ont tous des
+   formats différents et que #lightbox-img ne remplit pas forcément toute
+   la largeur de .lightbox-left. Le filtre CSS blur n'est pas coupé par la
+   boîte de l'élément : il déborde donc tout autour, formant un contour
+   flou et lumineux collé au dessin — et comme le flou ne mélange que les
+   pixels proches, ce contour reprend naturellement les couleurs
+   dominantes des bords de l'image.
+   top/left/width/height ci-dessous ne sont qu'un repli avant le premier
+   calcul JS ; ne pas les utiliser pour régler la taille du halo. */
+.lightbox-img-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(26px) saturate(2.6) brightness(0.96);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: opacity, background-image, width, height, top, left;
+  transition: opacity 0.5s ease;
+}
+
+.lightbox-img-halo.is-visible {
+  opacity: 1;
+}
+
+#lightbox-img {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-img-halo {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .lightbox-img-halo {
+    filter: blur(46px) saturate(2.7) brightness(1.04);
+  }
+
+  .lightbox-img-halo.is-visible {
+    opacity: 0.95;
+  }
+}
+
+
 /* ═══ ZOOM PLEIN ÉCRAN ═══ */
 #zoom-overlay {
   position: fixed;
