@@ -1528,6 +1528,7 @@ main.creations {
 
   .lightbox-right h3 {
     font-size: 2.2rem;
+    position: relative;
     text-align: center;
   }
 
@@ -1538,19 +1539,21 @@ main.creations {
   .lightbox-close {
     top: 15px;
     right: 20px;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 20px;
+    background: rgba(90, 90, 90, 0.5);
+    padding: 21px;
     border-radius: 50%;
     width: 35px;
     height: 35px;
+    cursor: pointer;
     font-size: 2.2rem;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
   }
-  
+
   .lightbox-close img {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
   }
 
   .lightbox-date {
@@ -3734,11 +3737,11 @@ body {
   width: 58px;
   height: 44px;
   cursor: pointer;
-  transition: all 0.1s ease;
+  transition: all 0.12s ease;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   background: rgba(0, 0, 0, 0.05);
-  box-shadow:0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   will-change: transform, box-shadow;
 }
 
@@ -3937,14 +3940,14 @@ body {
      ce fichier) pour que les flèches — désormais flottantes et indépendantes
      du DOM de la lightbox — disparaissent pile en même temps qu'elle,
      desktop et mobile. */
-  transition: opacity 0.24s ease, visibility 0.24s ease, transform 0.2s ease;
+  transition: opacity 0.24s ease, visibility 0.24s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 #lightbox.active ~ .lightbox-nav-arrows .lightbox-arrow {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.24s ease, visibility 0.24s ease, transform 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 /* 🔧 script.js pose un style inline (btn.style.opacity = '0.3' ou '1') sur
@@ -3958,7 +3961,7 @@ body {
   opacity: 0 !important;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.24s ease, visibility 0.24s ease, transform 0.2s ease;
+  transition: all 0.24s ease;
 }
 
 .lightbox-arrow:hover {
@@ -3969,7 +3972,7 @@ body {
     0 6px 20px rgba(0, 0, 0, 0.32);
 }
 
-/* 🔧 Scopé à #lightbox.active : sans ça, cette règle (plus spécifique que
+/* Scopé à #lightbox.active : sans ça, cette règle (plus spécifique que
    .lightbox-arrow de base) imposait opacity:1 même lightbox fermée, et la
    flèche désactivée (prev sur la 1ère image / next sur la dernière) restait
    visible à l'écran au lieu de disparaître en même temps que la lightbox. */
@@ -3978,7 +3981,7 @@ body {
   cursor: default;
   pointer-events: none;
   transform: translateX(0%) translateY(-50%) scale(1);
-  transition: opacity 0.24s ease, visibility 0.24s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lightbox-arrow img {
@@ -4011,11 +4014,13 @@ body {
     position: static;
     top: auto;
     transform: none;
-    width: 42px;
-    height: 42px;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    width: 35px;
+    height: 35px;
+    padding: 21px;
+    background: rgba(90, 90, 90, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     flex-shrink: 0;
   }
   
@@ -4026,13 +4031,14 @@ body {
   }
 
   .lightbox-arrow:hover {
-    transform: scale(1.06);
-    background: rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+    background: rgba(76, 76, 76, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 
   .lightbox-arrow img {
-    width: 31px;
-    height: 31px;
+    width: 34px;
+    height: 34px;
   }
 }
 
@@ -4823,6 +4829,10 @@ body {
   .lightbox-right {
     flex: none;
     width: 100%;
+  }
+
+  .lightbox-left {
+    padding-top: 71px;
   }
 }
 
