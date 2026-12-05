@@ -15,8 +15,6 @@ permalink: /
   <meta name="keywords" content="Perspikative, art, art visuel, portfolio, créations, illustrations, projets, univers créatif, dessins">
   <meta name="robots" content="index, follow">
 
-  <meta name='impact-site-verification' value='ac7837eb-88d6-472f-901d-f96bb6f0a0f2'>
-  
   <meta property="og:title" content="Perspikative">
   <meta property="og:description" content="✏️ i make art. welcome to my world">
   <meta property="og:image" content="https://perspikative.com/pics/meta/index.jpg">
@@ -177,12 +175,6 @@ permalink: /
           PARTICIPE AU ART CHALLENGE
         </a>
       </div>
-
-      <div id="notif-banner" style="cursor: pointer; margin-top: 1rem;">
-        <button id="enable-notifs-btn" class="cta-btn">
-          ACTIVER LES NOTIFICATIONS
-        </button>
-      </div>
     </div>
   </section>
   
@@ -238,6 +230,7 @@ permalink: /
     <p><a href="/help-center" class="footer-link">Centre d'aide</a></p>
     <p><a href="/position-ia" class="footer-link">Position sur l'IA</a></p>
     <p><a href="/brand-guidelines" class="footer-link">Brand guidelines</a></p>
+    <img src="https://app.greenweb.org/api/v3/greencheckimage/perspikative.com?nocache=true" alt="This website runs on green hosting - verified by thegreenwebfoundation.org" width="200px" height="95px">
   </footer>
 
   <a href="/rechercher" class="search-float-btn" title="Rechercher">
@@ -268,22 +261,6 @@ permalink: /
 </script>
   
   <script type="module" src="/js/firebase.js"></script>
-
-  <script type="module">
-    import { initNotifications } from "/js/notifications.js";
-
-    document.addEventListener("prspk:auth-ready", (e) => {
-      const user = e.detail.user;
-      const banner = document.getElementById("notif-banner");
-      const btn = document.getElementById("enable-notifs-btn");
-
-      if (user && banner && btn) {
-        banner.style.display = "block";
-        btn.addEventListener("click", () => initNotifications(user.uid));
-      }
-    });
-  </script>
-
   <script src="/script.js"></script>
 
 </body>
