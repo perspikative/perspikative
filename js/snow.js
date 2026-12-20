@@ -18,41 +18,13 @@
   let width, height;
   let flakes = [];
 
-  const EXCLUDE_SELECTORS = ['footer'];
-
-  const FADE_DISTANCE = 10;
-  const FADE_EASING = 0.06;
-
-  function getExcludedRects() {
-    const rects = [];
-    for (const selector of EXCLUDE_SELECTORS) {
-      document.querySelectorAll(selector).forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) rects.push(rect);
-      });
-    }
-    return rects;
-  }
-
-  function visibilityAt(x, y, rects) {
-    let factor = 1;
-    for (const rect of rects) {
-      const dx = Math.max(rect.left - x, x - rect.right, 0);
-      const dy = Math.max(rect.top - y, y - rect.bottom, 0);
-      const outsideDist = Math.sqrt(dx * dx + dy * dy);
-      let signedDist = outsideDist;
-      if (outsideDist === 0) {
-        const insideDist = Math.min(x - rect.left, rect.right - x, y - rect.top, rect.bottom - y);
-        signedDist = -insideDist;
-      }
-      const local = Math.min(1, Math.max(0, (signedDist + FADE_DISTANCE / 2) / FADE_DISTANCE));
-      factor = Math.min(factor, local);
-    }
-    return factor;
-  }
-
   function flakeCount() {
-    return Math.min(65, Math.floor((width * height) / 24000));
+    // Écran mobile = moins de surface, donc on augmente fortement la densité
+    // pour garder une neige bien visible (sinon la formule standard en met trop peu).
+    const isMobile = width <= 768;
+    const divisor = isMobile ? 3500 : 24000;
+    const cap = isMobile ? 140 : 65;
+    return Math.min(cap, Math.floor((width * height) / divisor));
   }
 
   function resize() {
@@ -80,10 +52,9 @@
       y: Math.random() * height,
       radius,
       grains,
-      speedY: radius * 0.08 + 0.16,  
-      visibility: 1, 
-      swayAmplitude: Math.random() * 0.6 + 0.3, 
-      swaySpeed: Math.random() * 0.004 + 0.002, 
+      speedY: radius * 0.08 + 0.16,
+      swayAmplitude: Math.random() * 0.6 + 0.3,
+      swaySpeed: Math.random() * 0.004 + 0.002,
       drift: Math.random() * Math.PI * 2,
       rotation: Math.random() * Math.PI * 2,
       rotationSpeed: (Math.random() - 0.5) * 0.004,
@@ -100,26 +71,19 @@
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#ffffff';
 
-    const excludedRects = getExcludedRects();
-
     for (const flake of flakes) {
-      const targetVisibility = visibilityAt(flake.x, flake.y, excludedRects);
-      flake.visibility += (targetVisibility - flake.visibility) * FADE_EASING;
+      ctx.save();
+      ctx.translate(flake.x, flake.y);
+      ctx.rotate(flake.rotation);
 
-      if (flake.visibility > 0.01) {
-        ctx.save();
-        ctx.translate(flake.x, flake.y);
-        ctx.rotate(flake.rotation);
-
-        for (const grain of flake.grains) {
-          ctx.globalAlpha = flake.opacity * grain.alpha * flake.visibility;
-          ctx.beginPath();
-          ctx.arc(grain.dx, grain.dy, grain.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
+      for (const grain of flake.grains) {
+        ctx.globalAlpha = flake.opacity * grain.alpha;
+        ctx.beginPath();
+        ctx.arc(grain.dx, grain.dy, grain.r, 0, Math.PI * 2);
+        ctx.fill();
       }
+
+      ctx.restore();
 
       flake.y += flake.speedY;
       flake.drift += flake.swaySpeed;
