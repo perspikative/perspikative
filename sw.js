@@ -1,4 +1,4 @@
-const CACHE_NAME = 'perspikative-v1.7.3';
+const CACHE_NAME = 'perspikative-v1.7.4';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -40,6 +40,7 @@ const PRECACHE_ASSETS = [
   '/js/profile.js',
   '/js/public-profile.js',
   '/js/script-comments.js',
+  '/js/snow.js',
   '/fonts/Manoela-Regular.woff2',
   '/fonts/Manoela-Regular.woff',
   '/icons/accueil.svg',
