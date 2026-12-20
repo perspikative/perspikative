@@ -19,8 +19,6 @@
   let flakes = [];
 
   function flakeCount() {
-    // Écran mobile = moins de surface, donc on augmente fortement la densité
-    // pour garder une neige bien visible (sinon la formule standard en met trop peu).
     const isMobile = width <= 768;
     const divisor = isMobile ? 3500 : 24000;
     const cap = isMobile ? 140 : 65;
