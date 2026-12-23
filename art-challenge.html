@@ -31,16 +31,13 @@ permalink: /art-challenge
 
   <link rel="stylesheet" href="/style.css" />
   
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;900&display=swap" rel="stylesheet" />
   
   <script defer src="/js/nav-liquid-glass.js"></script>
   <script defer src="/js/snow.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="18d7b0fd-c5fb-4b2e-a43b-10cc734daa8f"></script>
 
   <style>
-    /* ================================================
-       VARIABLES & RESET
-    ================================================ */
     :root {
       --bg-dark:       #061a14;
       --bg-mid:        #0d1f1c;
@@ -64,17 +61,10 @@ permalink: /art-challenge
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    /* ================================================
-       LAYOUT WRAPPER
-    ================================================ */
     .page-wrapper {
       position: relative;
       z-index: 1;
     }
-
-    /* ================================================
-       HERO
-    ================================================ */
 
     .hero-tagline {
       font-size: clamp(1rem, 2.5vw, 1.3rem);
@@ -139,9 +129,6 @@ permalink: /art-challenge
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================================================
-       SECTIONS COMMUNES
-    ================================================ */
     section {
       position: relative;
       z-index: 1;
@@ -162,7 +149,6 @@ permalink: /art-challenge
       letter-spacing: -0.5px;
     }
 
-    /* Glass card générique */
     .glass-card {
       background: rgba(255, 255, 255, 0.08);
       border: none;
@@ -172,9 +158,6 @@ permalink: /art-challenge
       box-shadow: var(--glass-inset), var(--shadow);
     }
 
-    /* ================================================
-       SECTION — C'EST QUOI ?
-    ================================================ */
     .about-section { background: transparent; }
 
     .about-grid {
@@ -200,7 +183,7 @@ permalink: /art-challenge
       justify-content: center;
       width: 48px;
       height: 48px;
-      margin-bottom: 12px; /* ajuste selon l'espacement que tu avais avec l'emoji */
+      margin-bottom: 12px;
     }
 
     .about-icon-img {
@@ -234,9 +217,6 @@ permalink: /art-challenge
       .about-grid { grid-template-columns: 1fr; }
     }
 
-    /* ================================================
-       SECTION — COMPTE À REBOURS
-    ================================================ */
     .countdown-wrapper {
       display: flex;
       flex-direction: column;
@@ -245,7 +225,6 @@ permalink: /art-challenge
       gap: 48px;
     }
 
-    /* Desktop : texte à gauche, compte à rebours à droite, jamais de retour à la ligne */
     @media (min-width: 681px) {
       .countdown-wrapper {
         flex-direction: row;
@@ -332,7 +311,6 @@ permalink: /art-challenge
       color: rgba(255,255,255,0.5);
     }
 
-    /* Fin de concours */
     .countdown-ended {
       font-size: 1.4rem;
       font-weight: 700;
@@ -352,9 +330,6 @@ permalink: /art-challenge
       .countdown-label { font-size: 0.7rem; letter-spacing: 1px; }
     }
 
-    /* ================================================
-       SECTION — CONSIGNES
-    ================================================ */
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -428,9 +403,6 @@ permalink: /art-challenge
       .rules-grid { grid-template-columns: 1fr; }
     }
 
-    /* ================================================
-       SECTION — RÉCOMPENSES
-    ================================================ */
     .rewards-section { background: transparent; }
 
     .rewards-intro {
@@ -452,7 +424,6 @@ permalink: /art-challenge
       border: 0;
     }
 
-    /* Wrapper : porte le glass-card + gère le scroll horizontal mobile */
     .rewards-table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -481,7 +452,6 @@ permalink: /art-challenge
       vertical-align: middle;
     }
 
-    /* Colonne des libellés alignée à gauche */
     .rewards-table thead th.rewards-th-label,
     .rewards-table tbody th[scope="row"] {
       text-align: center;
@@ -509,7 +479,6 @@ permalink: /art-challenge
       padding-bottom: 16px;
     }
 
-    /* Alternance de lignes façon glass */
     .rewards-table tbody tr:nth-child(odd) {
       background: rgba(255, 255, 255, 0.04);
     }
@@ -553,10 +522,6 @@ permalink: /art-challenge
       .rewards-icon { width: 26px; height: 26px; }
     }
 
-    /* ================================================
-       SECTION — GALERIE GAGNANTS
-    ================================================ */
-    /* Onglets */
     .edition-tabs {
       display: flex;
       gap: 8px;
@@ -590,7 +555,6 @@ permalink: /art-challenge
       box-shadow: 0 4px 16px rgba(0,200,150,0.4);
     }
 
-    /* Panneaux */
     .edition-panel { display: none; }
     .edition-panel.active { display: block; }
 
@@ -610,7 +574,6 @@ permalink: /art-challenge
       color: var(--text-muted);
     }
 
-    /* Grille photos */
     .winners-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -643,7 +606,6 @@ permalink: /art-challenge
       filter: brightness(0.8);
     }
 
-    /* Overlay info */
     .winner-overlay {
       position: absolute;
       inset: 0;
@@ -688,7 +650,6 @@ permalink: /art-challenge
       margin-top: -2px;
     }
 
-    /* Placeholder pour futures éditions */
     .placeholder-card {
       border-radius: 25px;
       border: 2.6px dashed rgba(255,255,255,0.14);
@@ -718,9 +679,6 @@ permalink: /art-challenge
       .winners-grid { grid-template-columns: 1fr; }
     }
 
-    /* ================================================
-       LIGHTBOX GALERIE
-    ================================================ */
     .ac-lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -813,9 +771,6 @@ permalink: /art-challenge
       fill: none;
     }
 
-    /* ================================================
-       SECTION — REJOINS LE CHALLENGE
-    ================================================ */
     .join-card {
       padding: 50px 40px;
       border-radius: var(--radius-card);
@@ -858,14 +813,12 @@ permalink: /art-challenge
       line-height: 1.3;
     }
 
-    /* Reset et alignement des boutons à gauche sur desktop */
     .join-content .hero-cta {
       justify-content: flex-start;
       opacity: 1;
       animation: none;
     }
 
-    /* Conteneur de la mascotte + animation de flottaison */
     .join-mascot {
       flex: 0 0 200px;
       display: flex;
@@ -881,7 +834,6 @@ permalink: /art-challenge
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.1));
     }
 
-    /* Animation créative pour donner de la vie au chat */
     @keyframes mascotFloat {
       0%, 100% {
         transform: translateY(0) rotate(0deg);
@@ -891,10 +843,9 @@ permalink: /art-challenge
       }
     }
 
-    /* Responsive adaptatif */
     @media (max-width: 850px) {
       .join-card {
-        flex-direction: column-reverse; /* Met le chat au-dessus du texte sur mobile */
+        flex-direction: column-reverse;
         text-align: center;
         padding: 50px 30px;
         gap: 30px;
@@ -1003,17 +954,13 @@ permalink: /art-challenge
 
   <div class="blur-overlay"></div>
 
-  <!-- ===================== PAGE ===================== -->
+  <!-- === PAGE === -->
   <div class="page-wrapper">
     
-    <!-- ══ HERO ════════════════════════════════════════════════════════════ -->
     <section class="ac-hero">
       <img src="/icons/art-challenge-logo.svg" alt="ART Challenge Logo" class="ac-logo">
       <h1 class="ac-tagline">MAKE ART. WELCOME TO YOUR WORLD.</h1>
-      <p class="ac-hero-sub">
-        Un concours d'art visuel organisé par Perspikative. Dessin, illustration,
-        peinture, design&nbsp;— toutes les formes d'expression sont les bienvenues.
-      </p>
+      <p class="ac-hero-sub">Un concours de dessin organisé par Perspikative. Traditionnel ou digital, vous êtes tous les bienvenus !</p>
       <a href="#participer" class="ac-hero-cta">
         <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5v14M5 12l7 7 7-7"/>
@@ -1027,11 +974,7 @@ permalink: /art-challenge
 
         <div class="reveal">
           <h2 class="section-title">C'est quoi le ART Challenge ?</h2>
-          <p class="about-intro">
-            Le ART Challenge est un concours d'art visuel organisé par Perspikative 1 à 2 fois par an. A chaque édition, un nouveau thème est imposé,
-            vous sortez vos crayons, tablettes ou pinceaux — et la communauté vote pour ses œuvres préférées.
-            Simple, ouvert à tous, 100 % passion.
-          </p>
+          <p class="about-intro">Le ART Challenge est un concours de dessin organisé par Perspikative 1 à 2 fois par an. À chaque édition, un nouveau thème est imposé. Les candidats soumettent leurs œuvres, et la communauté vote pour ses préférées. Simple, ouvert à tous et 100 % passion.</p>
         </div>
 
         <div class="about-grid reveal">
@@ -1041,7 +984,7 @@ permalink: /art-challenge
               <img src="/icons/projets.svg" alt="" class="about-icon-img">
             </div>
             <h3>Ouvert à tous</h3>
-            <p>Débutant·e ou confirmé·e, tous les styles et médiums sont les bienvenus. L'essentiel, c'est de participer et de s'amuser.</p>
+            <p>Débutant·e ou confirmé·e, tous les styles et médiums sont les bienvenus. L'essentiel c'est de s'amuser.</p>
           </div>
 
           <div class="about-card glass-card">
@@ -1049,15 +992,15 @@ permalink: /art-challenge
               <img src="/icons/art-challenge.svg" alt="" class="about-icon-img">
             </div>
             <h3>Un thème unique</h3>
-            <p>Chaque édition tourne autour d'un thème dévoilé à l'annonce du concours. Une contrainte créative qui pousse à se dépasser.</p>
+            <p>Chaque édition tourne autour d'un thème dévoilé à l'annonce du concours. Cette contrainte amène des résultats différents et intéressants entre les candidats !</p>
           </div>
 
           <div class="about-card glass-card">
             <div class="about-card-icon">
               <img src="/icons/vote.svg" alt="" class="about-icon-img">
             </div>
-            <h3>Vote communautaire</h3>
-            <p>La communauté de Perspikative vote pour ses œuvres préférées. Les gagnants sont mis à l'honneur sur ce site.</p>
+            <h3>Vote équitable</h3>
+            <p>Les voix sont partagées de moitié entre les votes du jury et de la communauté. La notoriété ne fait pas tout, la qualité de votre œuvre compte.</p>
           </div>
 
           <div class="about-card glass-card">
@@ -1065,14 +1008,13 @@ permalink: /art-challenge
               <img src="/icons/bookmark-star.svg" alt="" class="about-icon-img">
             </div>
             <h3>Mise en valeur</h3>
-            <p>Ton œuvre dans la galerie officielle, partagée sur les réseaux, et conservée dans les archives Perspikative pour toujours.</p>
+            <p>Les gagnants sont mis en avant dans la galerie du site et sur les réseaux sociaux. La visibilité est un boost valorisant !</p>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- =========== CONSIGNES =========== -->
     <section class="rules-section" id="consignes">
       <div class="section-inner">
         <div class="reveal">
@@ -1083,9 +1025,9 @@ permalink: /art-challenge
 
           <div class="rule-card glass-card">
             <div class="rule-number">01</div>
-            <h3>Le thème</h3>
+            <h3>Thème</h3>
             <p>
-              <strong style="color:#ffffff;">Thème libre</strong> — Crée ce que tu veux ! Ton oeuvre graphique peut représenter n'importe quel sujet ou concept.
+              <strong>Thème libre</strong> — Crée ce que tu veux ! Ton oeuvre graphique peut représenter n'importe quel sujet ou concept.
             </p>
           </div>
 
@@ -1093,8 +1035,8 @@ permalink: /art-challenge
             <div class="rule-number">02</div>
             <h3>Médiums acceptés</h3>
             <p>
-              Presque tout ! Dessin traditionnel, dessin digital, peinture, collage, graphisme…
-              Tout ce qui est une œuvre visuelle personnelle et originale est accepté.
+              Dessin traditionnel, dessin digital, peinture et collage.
+              L'IA générative est <strong>interdite</strong> for sure !
             </p>
           </div>
 
@@ -1102,7 +1044,7 @@ permalink: /art-challenge
             <div class="rule-number">03</div>
             <h3>Format de rendu</h3>
             <p>
-              Une image en bonne résolution (min. 1080px), format JPG ou PNG. Ton pseudo
+              Une image en bonne résolution (min. 1080px), format JPG, PNG ou WebP. Ton pseudo
               et le titre de ton œuvre doivent accompagner l'envoi.
             </p>
           </div>
@@ -1116,13 +1058,13 @@ permalink: /art-challenge
           <div class="rule-card glass-card">
             <div class="rule-number">05</div>
             <h3>Critères d'évaluation</h3>
-            <p>C'est la communauté qui va voter ! Le respect du thème est primordial, mais l'originalité, la créativité et la qualité font la différence. Un jury spécial fera valider vos oeuvres.</p>
+            <p>C'est le jury et la communauté qui votent. Le respect du thème est primordial, mais l'originalité, la qualité et l'intention personnelle font la différence.</p>
           </div>
 
           <div class="rule-card glass-card">
             <div class="rule-number">06</div>
             <h3>Récompenses</h3>
-            <p>Les 3 gagnants sont affichés dans la galerie ART Challenge, mis en avant sur les réseaux, repartent avec un certificat et bien plus encore !</p>
+            <p>Les 3 gagnants remportent des récompenses ! Retrouvez les plus bas dans la section <a href="#recompenses"><strong>récompenses</strong></a>.</p>
           </div>
 
         </div>
@@ -1135,14 +1077,13 @@ permalink: /art-challenge
           </svg>
           <span>
             En participant, tu acceptes que ton œuvre soit publiée sur le site et les réseaux Perspikative,
-            avec mention de ton pseudo. Ton œuvre reste la tienne — Perspikative ne revendique aucun droit de propriété.
+            avec mention de ton pseudo. Ton œuvre reste la tienne : Perspikative ne revendique aucun droit intellectuel.
           </span>
         </div>
 
       </div>
     </section>
 
-    <!-- =========== COMPTE À REBOURS =========== -->
     <section class="countdown-section" id="countdown">
       <div class="section-inner">
         <div class="countdown-wrapper">
@@ -1173,7 +1114,7 @@ permalink: /art-challenge
               </div>
             </div>
             <p class="countdown-ended" id="countdown-ended">
-              ✦ Les soumissions sont closes — rendez-vous à la prochaine édition !
+              ✦ Les soumissions sont closes. Rendez-vous à la prochaine édition !
             </p>
           </div>
 
@@ -1181,7 +1122,6 @@ permalink: /art-challenge
       </div>
     </section>
 
-    <!-- =========== RÉCOMPENSES =========== -->
     <section class="rewards-section" id="recompenses">
       <div class="section-inner">
 
@@ -1269,7 +1209,7 @@ permalink: /art-challenge
             <line x1="12" y1="16" x2="12.01" y2="16"/>
           </svg>
           <span>
-            Aucune récompense payante ne peut être offerte. Le ART Challenge est avant tout une vitrine pour ta créativité.
+            Aucune récompense payante ne peut être offerte. Le ART Challenge est avant tout un boost et une vitrine pour ta passion.
             Le contenu des récompenses surprises peut varier d'une édition à l'autre.
           </span>
         </div>
@@ -1277,7 +1217,6 @@ permalink: /art-challenge
       </div>
     </section>
 
-    <!-- =========== GALERIE GAGNANTS =========== -->
     <section class="gallery-section" id="galerie">
       <div class="section-inner">
 
@@ -1298,7 +1237,7 @@ permalink: /art-challenge
         <div class="edition-panel" id="ed5" role="tabpanel">
           <div class="edition-meta">
             <h3>5ème édition</h3>
-            <p>Vous n'avez pas remporté l'édition précédente ? Pas de panique, une nouvelle édition arrive prochainement !</p>
+            <p>Vous n'avez pas remporté l'édition précédente ? Pas de panique, une nouvelle édition arrive très prochainement !</p>
           </div>
           <div class="winners-grid">
             <div class="placeholder-card">
@@ -1520,7 +1459,7 @@ permalink: /art-challenge
       </a>
     </div>
 
-    <p>&copy; 2026 Perspikative™. Tous droits réservés.</p>
+    <p>&copy; <span id="year"></span> Perspikative™. Tous droits réservés.</p>
     <p><a href="/mentions-legales" class="footer-link">Mentions légales</a></p>
     <p><a href="/politique-de-confidentialite" class="footer-link">Politique de confidentialité</a></p>
     <p><a href="/terms-of-service" class="footer-link">Conditions d'utilisation</a></p>
@@ -1530,18 +1469,14 @@ permalink: /art-challenge
   </footer>
 
   <script>
-    const DEADLINE = new Date('2026-08-10T00:00:00'); // Date limite de rendu
+    const DEADLINE = new Date('2026-08-10T00:00:00');
 
-    /* ====================================================
-       COMPTE À REBOURS
-    ==================================================== */
     function pad(n) { return String(n).padStart(2, '0'); }
 
     function updateCountdown() {
       const now  = new Date();
       const diff = DEADLINE - now;
 
-      // Afficher la date limite formatée
       document.getElementById('deadline-text').textContent =
         'Date limite : ' + DEADLINE.toLocaleDateString('fr-FR', {
           weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
@@ -1578,9 +1513,6 @@ permalink: /art-challenge
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* ====================================================
-       ONGLETS GALERIE
-    ==================================================== */
     document.querySelectorAll('.edition-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         // Tabs
@@ -1598,9 +1530,6 @@ permalink: /art-challenge
       });
     });
 
-    /* ====================================================
-       LIGHTBOX
-    ==================================================== */
     const lb      = document.getElementById('ac-lightbox');
     const lbImg   = document.getElementById('ac-lb-img');
     const lbRank  = document.getElementById('ac-lb-rank');
@@ -1627,11 +1556,6 @@ permalink: /art-challenge
     document.getElementById('ac-lb-close').addEventListener('click', acCloseLightbox);
     lb.addEventListener('click', e => { if (e.target === lb) acCloseLightbox(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') acCloseLightbox(); });
-
-    /* ====================================================
-       FOOTER : ANNÉE DYNAMIQUE
-    ==================================================== */
-    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
   <script>
