@@ -11,12 +11,7 @@ Perspikative is an independent creative platform dedicated to sharing artwork, a
 
 ## 1. Respect Others
 
-Perspikative has a system of comments for its artworks. Let's keep Perspikative a safe place, everyone deserves to feel welcome and respected :
-
-- Be respectful and courteous.
-- No harassment, discrimination, hate speech, threats, or bullying.
-- Constructive criticism is encouraged.
-- Respect other users and their creations.
+Perspikative has a terms of service page. PLease check it here : perspikative.com/terms-of-service
 
 ---
 
