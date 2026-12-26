@@ -1,226 +1,226 @@
-<?xml version="1.1" encoding="UTF-8"?>
+<?xml version="1.2" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Page d'accueil -->
   <url>
     <loc>https://perspikative.com/</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Actus -->
   <url>
     <loc>https://perspikative.com/actus</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Portfolio -->
   <url>
     <loc>https://perspikative.com/portfolio</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Portfolio / Créations -->
   <url>
     <loc>https://perspikative.com/portfolio/creations</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Portfolio / Illustrations -->
   <url>
     <loc>https://perspikative.com/portfolio/illustrations</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Portfolio / Projets -->
   <url>
     <loc>https://perspikative.com/portfolio/projets</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   
-  <!-- Profil -->
   <url>
-    <loc>https://perspikative.com/profile</loc>
-    <lastmod>2026-08-30</lastmod>
+    <loc>https://perspikative.com/login</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Communauté -->
+  <url>
+    <loc>https://perspikative.com/profile</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <url>
     <loc>https://perspikative.com/commu</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Contact -->
-  <url>
-    <loc>https://perspikative.com/contact</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- ART Challenge -->
-  <url>
-    <loc>https://perspikative.com/art-challenge</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Rechercher -->
-  <url>
-    <loc>https://perspikative.com/rechercher</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- FAQ -->
-  <url>
-    <loc>https://perspikative.com/faq</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
-  <!-- FAQ / Actus -->
+  <url>
+    <loc>https://perspikative.com/contact</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://perspikative.com/art-challenge</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://perspikative.com/rechercher</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://perspikative.com/faq</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <url>
     <loc>https://perspikative.com/faq/actus</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- FAQ / Art Challenge -->
   <url>
     <loc>https://perspikative.com/faq/art-challenge</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- FAQ / Confidentialité -->
   <url>
     <loc>https://perspikative.com/faq/confidentialite</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- FAQ / Contact -->
   <url>
     <loc>https://perspikative.com/faq/contact</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- FAQ / Fonctionnalités -->
   <url>
     <loc>https://perspikative.com/faq/fonctionnalites</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- FAQ / Général -->
   <url>
     <loc>https://perspikative.com/faq/general</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- FAQ / Portfolio -->
   <url>
     <loc>https://perspikative.com/faq/portfolio</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- FAQ / Recherche -->
   <url>
     <loc>https://perspikative.com/faq/recherche</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   
-  <!-- Article Perspikative Birthday / Actus -->
+  <url>
+    <loc>https://perspikative.com/actus/2026/la-trilogie-des-nouveautes-part-3</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://perspikative.com/actus/2026/la-trilogie-des-nouveautes-part-2</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://perspikative.com/actus/2026/la-trilogie-des-nouveautes-part-1</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://perspikative.com/actus/2026/perspikative-birthday</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <!-- Article Nouveautés de la Recherche / Actus -->
   <url>
     <loc>https://perspikative.com/actus/2026/nouveautes-de-la-recherche</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <!-- Mentions légales -->
   <url>
     <loc>https://perspikative.com/mentions-legales</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- Politique de confidentialité -->
   <url>
     <loc>https://perspikative.com/politique-de-confidentialite</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   
-  <!-- Conditions d'utilisation -->
   <url>
     <loc>https://perspikative.com/terms-of-service</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- Centre d'aide -->
   <url>
     <loc>https://perspikative.com/help-center</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- Position sur l'IA -->
   <url>
     <loc>https://perspikative.com/position-ia</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
-  <!-- Brand Guidelines -->
   <url>
     <loc>https://perspikative.com/brand-guidelines</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
