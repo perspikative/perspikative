@@ -37,11 +37,33 @@
   {% elsif page.cover %}
   <meta name="twitter:image" content="{{ page.cover | absolute_url }}">
   {% endif %}
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | default: page.og_description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "image": {{ page.og_image | default: page.cover | absolute_url | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "inLanguage": "fr-FR",
+    "author": {
+      "@type": "Person",
+      "name": "Perspikative",
+      "url": "https://perspikative.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Perspikative",
+      "url": "https://perspikative.com"
+    }
+  }
+  </script>
 
   <link rel="icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: light)">
 
-  <!-- Ces feuilles de style existantes sont conservées telles quelles. -->
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/actus/actus.css">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700&display=swap" rel="stylesheet">
