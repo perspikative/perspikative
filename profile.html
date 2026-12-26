@@ -21,12 +21,6 @@ permalink: /profile
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   
   <script>
-    // Posé AVANT tout rendu : masque le <body> tant que Firebase n'a pas
-    // donné sa réponse définitive (voir .auth-pending plus bas dans le
-    // <style>, et profile.js qui retire cette classe dans
-    // onAuthStateChanged une fois connecté). On ne devine plus rien à
-    // partir d'un flag localStorage : pas connu => on attend, pas de
-    // redirection "au doigt mouillé".
     document.documentElement.classList.add("auth-pending");
   </script>
 
@@ -46,11 +40,6 @@ permalink: /profile
     color-scheme: light dark;
   }
 
-  /* Masque tout le contenu tant que Firebase n'a pas répondu
-     définitivement (voir le <script> juste avant ce <style>, et
-     profile.js qui retire cette classe dans onAuthStateChanged). Évite
-     à la fois le flash de contenu protégé et le flash de redirection
-     fantôme sur quelqu'un en fait connecté. */
   html.auth-pending body {
     visibility: hidden;
   }
@@ -70,8 +59,6 @@ permalink: /profile
       --skeleton-shine: rgba(255, 255, 255, 0.16);
     }
   }
-
-  /* ============================= LAYOUT GENERAL ============================= */
 
   .profile-page {
     padding: 50px 140px 60px 140px;
@@ -96,9 +83,6 @@ permalink: /profile
     }
   }
 
-
-  /* ============================= COLONNE PROFIL (GAUCHE) ============================= */
-
   .profile-card {
     position: relative;
     aspect-ratio: 9 / 16;
@@ -121,7 +105,6 @@ permalink: /profile
     z-index: 1;
   }
 
-  /* Bouton édition — coin supérieur droit */
   .btn-edit {
     position: absolute;
     top: 20px;
@@ -129,7 +112,7 @@ permalink: /profile
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.1);
     border: none;
     display: flex;
     align-items: center;
@@ -137,17 +120,13 @@ permalink: /profile
     cursor: pointer;
     transition: all 0.2s ease;
     z-index: 2;
-    box-shadow:
-      inset 0 0 12px rgba(255, 255, 255, 0.14),
-      0 6px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   }
 
   .btn-edit:hover {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.12);
     transform: translateY(-1px);
-    box-shadow:
-      inset 0 0 16px rgba(255, 255, 255, 0.16),
-      0 8px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
   }
 
   .btn-edit img {
@@ -156,7 +135,6 @@ permalink: /profile
     opacity: 0.85;
   }
 
-  /* Photo de profil */
   .profile-pic-wrapper {
     position: relative;
     flex-shrink: 0;
@@ -204,7 +182,6 @@ permalink: /profile
     transition: opacity 0.25s ease;
   }
 
-  /* Petit badge crayon qui apparaît au survol, pour signaler que c'est cliquable */
   .profile-pic-edit-hint {
     position: absolute;
     z-index: 2;
@@ -238,14 +215,10 @@ permalink: /profile
     }
   }
 
-  /* La photo "réelle" reste visible même quand la lightbox est ouverte ; on
-     l'estompe pendant la transition pour laisser place à l'avatar qui vole
-     dans la lightbox (voir .profile-pic-wrapper.is-lightbox-active) */
   .profile-pic-wrapper.is-lightbox-active .profile-pic {
     opacity: 0;
   }
 
-  /* Nom + bio */
   .profile-identity {
     margin-top: 8px;
     min-width: 0;
@@ -308,18 +281,10 @@ permalink: /profile
     font-style: italic;
   }
 
-  /* Pas de username choisi : une fois chargé, on masque complètement la
-     ligne (pas de skeleton "vide" laissé affiché, pas de texte "@"). */
   #profileUsername.is-empty.is-loaded {
     display: none;
   }
 
-  /* ===== SKELETONS DE CHARGEMENT =====
-     Le contenu réel reste dans le flux normal (aucun layout shift) ; le
-     skeleton est positionné par-dessus en absolu, exactement à la même
-     place, puis disparait en fondu une fois les données prêtes
-     (voir .is-loaded plus bas + profile.js). Couvre : displayName,
-     profileBio, accountEmail, accountId (texte) et profilePic (photo). */
   #displayName,
   #profileUsername,
   #profileBio,
@@ -438,9 +403,6 @@ permalink: /profile
     opacity: 1;
   }
 
-  /* ----- Variante photo de profil : masque circulaire plein, pas une
-     barre. Superposé par-dessus l'<img> (qui garde sa taille normale,
-     donc pas de layout shift non plus ici). ----- */
   .skeleton-avatar {
     position: absolute;
     inset: 0;
@@ -503,7 +465,6 @@ permalink: /profile
     }
   }
 
-  /* Pousse le badge d'ancienneté tout en bas de la carte */
   .profile-spacer {
     flex: 1;
   }
@@ -536,7 +497,6 @@ permalink: /profile
     letter-spacing: 0.02em;
   }
 
-  /* Bouton de déconnexion */
   .btn-logout {
     display: flex;
     align-items: center;
@@ -602,9 +562,6 @@ permalink: /profile
       opacity: 0.85;
     }
   }
-
-
-  /* ============================= COLONNE ONGLETS (DROITE) ============================= */
 
   .profile-panel {
     background: rgba(255, 255, 255, 0.1);
@@ -739,7 +696,6 @@ permalink: /profile
     line-height: 1.2;
   }
 
-  /* Section Compte : champs infos */
   .account-fields {
     display: flex;
     flex-direction: column;
@@ -823,9 +779,6 @@ permalink: /profile
       padding: 28px 24px 24px 24px;
     }
   }
-
-
-  /* ============================= ONGLET CONFIDENTIALITÉ ============================= */
 
   .public-url-card {
     display: flex;
@@ -961,29 +914,23 @@ permalink: /profile
     color: #ff8a8a;
   }
   
-  /* Style pour aligner l'icône et le texte côte à côte */
   .visibility-option-content {
     display: flex;
-    align-items: flex-start; /* Aligne l'icône avec le haut du texte */
-    gap: 8px; /* Espace entre l'icône et le texte */
+    align-items: flex-start;
+    gap: 8px;
   }
 
-  /* Style pour rendre l'icône "toute petite" */
   .visibility-icon {
     width: 24px; 
     height: 24px;
-    flex-shrink: 0; /* Empêche l'icône d'être écrasée si le texte est long */
-    margin-top: 2px; /* Ajustement subtil pour l'aligner avec le texte en gras */
+    flex-shrink: 0; 
+    margin-top: 2px; 
   }
 
-  /* Style pour empiler le titre (fort) et le paragraphe */
   .visibility-text-group {
     display: flex;
     flex-direction: column;
   }
-
-
-  /* ============================= ONGLET PROFIL (LIKES) ============================= */
 
   .liked-drawings-grid {
     display: grid;
@@ -1033,7 +980,6 @@ permalink: /profile
     pointer-events: none;
   }
 
-  /* La carte "Voir plus" n'a pas d'image à charger : pas de shimmer. */
   .liked-drawing-more::after {
     display: none;
   }
@@ -1144,10 +1090,6 @@ permalink: /profile
     line-height: 1.3;
   }
 
-  /* Cases "squelette" affichées pendant le chargement (remplacent
-     l'ancien spinner rond) : même forme que les vraies cartes, avec
-     l'effet shimmer déjà utilisé pour displayName/profileBio/etc. plus
-     haut, réutilisé ici sur un bloc plein plutôt qu'une barre de texte. */
   .liked-drawing-skeleton {
     position: relative;
     aspect-ratio: 1 / 1;
@@ -1170,8 +1112,6 @@ permalink: /profile
     animation: skeleton-shimmer 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   }
 
-  /* Masquée sous 900px : 4 cases forment un carré 2×2 propre sur mobile
-     (2 colonnes) plutôt qu'une ligne de 5 qui déborderait en "4 + 1". */
   @media (max-width: 899px) {
     .liked-drawing-skeleton-fifth {
       display: none;
@@ -1236,9 +1176,6 @@ permalink: /profile
       transition: transform 0.2s ease;
     }
   }
-
-
-  /* ============================= MODALE EDITION ============================= */
 
   .edit-overlay {
     position: fixed;
@@ -1330,7 +1267,6 @@ permalink: /profile
     margin-bottom: 8px;
   }
 
-  /* Champs texte */
   .edit-input,
   .edit-textarea {
     width: 100%;
@@ -1476,8 +1412,6 @@ permalink: /profile
     }
   }
 
-  /* ============================= LIGHTBOX PHOTO DE PROFIL (COVERFLOW) ============================= */
-
   .avatar-lightbox {
     position: fixed;
     inset: 0;
@@ -1499,10 +1433,6 @@ permalink: /profile
     pointer-events: auto;
   }
 
-  /* Fond : flou progressif, plus prononcé vers le centre. On superpose deux
-     couches : un assombrissement uniforme, et un flou radial simulé via un
-     masque (le centre reste net-ish pour laisser respirer l'avatar actif,
-     le pourtour est très flouté). */
   .avatar-lightbox-backdrop {
     position: absolute;
     inset: 0;
@@ -1849,7 +1779,6 @@ permalink: /profile
   <div class="profile-page">
     <div class="profile-layout">
 
-      <!-- ===== COLONNE GAUCHE : CARTE PROFIL ===== -->
       <div class="profile-card">
 
         <button class="btn-edit" id="btnEditProfile" title="Modifier le profil" aria-label="Modifier le profil">
@@ -1891,7 +1820,6 @@ permalink: /profile
         </button>
       </div>
 
-      <!-- ===== COLONNE DROITE : ONGLETS ===== -->
       <div class="profile-panel">
         <div class="profile-tabs" role="tablist">
           <button class="profile-tab-btn active" data-tab="profile" role="tab" aria-selected="true">
@@ -2023,7 +1951,6 @@ permalink: /profile
 
   </div>
 
-  <!-- ===== MODALE EDITION PROFIL ===== -->
   <div class="edit-overlay" id="editOverlay">
     <div class="edit-window">
       <button class="edit-close" id="editClose" aria-label="Fermer">
@@ -2061,7 +1988,6 @@ permalink: /profile
     </div>
   </div>
 
-  <!-- ===== LIGHTBOX PHOTO DE PROFIL (COVERFLOW) ===== -->
   <div class="avatar-lightbox" id="avatarLightbox" aria-hidden="true">
     <div class="avatar-lightbox-backdrop"></div>
 
@@ -2105,7 +2031,7 @@ permalink: /profile
       </a>
     </div>
 
-    <p>&copy; 2026 Perspikative™. Tous droits réservés.</p>
+    <p>&copy; <span id="year"></span> Perspikative™. Tous droits réservés.</p>
     <p><a href="/mentions-legales" class="footer-link">Mentions légales</a></p>
     <p><a href="/politique-de-confidentialite" class="footer-link">Politique de confidentialité</a></p>
     <p><a href="/terms-of-service" class="footer-link">Conditions d'utilisation</a></p>
