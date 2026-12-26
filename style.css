@@ -3348,7 +3348,7 @@ body {
 .section-title {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.5);
-  margin: 1.5rem 0 0.8rem 0.5rem;
+  margin: 1.5rem 0 0.8rem 0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   text-align: left;
@@ -5663,5 +5663,92 @@ body {
 @media (prefers-color-scheme: dark) {
   ::selection {
     background: rgba(255, 255, 255, 0.15); /* Voile blanc très discret */
+  }
+}
+
+
+
+
+
+
+
+/* ===== Progressive blur au-dessus de la mobile-nav ===== */
+.nav-blur-gradient {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  pointer-events: none;
+  z-index: 999; /* juste sous .mobile-nav (z-index: 1000) */
+  transform: rotate(180deg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-blur-layer {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+}
+
+.nav-blur-layer--1 {
+  --blur: 0.5px;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+}
+
+.nav-blur-layer--2 {
+  --blur: 1px;
+  -webkit-mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+  mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+}
+
+.nav-blur-layer--3 {
+  --blur: 2px;
+  -webkit-mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+  mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+}
+
+.nav-blur-layer--4 {
+  --blur: 6px;
+  -webkit-mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+  mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+}
+
+.nav-blur-layer--5 {
+  --blur: 12px;
+  -webkit-mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 100%);
+}
+
+@media (max-width: 768px) {
+  .nav-blur-gradient {
+    display: block;
+  }
+}
+
+
+
+/* ===== Fondu du progressive blur tout en bas de page ===== */
+
+.nav-blur-layer {
+  opacity: 1;
+  /* Retour (quand on quitte le bas) : fade in très rapide */
+  transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Arrivée tout en bas : fondu dynamique vers 0 */
+.nav-blur-gradient.at-bottom .nav-blur-layer {
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-blur-layer,
+  .nav-blur-gradient.at-bottom .nav-blur-layer {
+    transition-duration: 0.01s;
   }
 }
