@@ -23,11 +23,12 @@ permalink: /portfolio/illustrations
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75,800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/portfolio/portfolio.css" />
-  
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet" />
-  
+
   <script type="module" src="/js/firebase.js"></script>
   <script defer src="/js/moderation.js"></script>
   <script defer src="/js/script-comments.js"></script>
@@ -35,7 +36,6 @@ permalink: /portfolio/illustrations
   <script defer src="/js/nav-liquid-glass.js"></script>
   <script defer src="/portfolio/portfolio.js"></script>
   <script defer src="/portfolio/lightbox-halo.js"></script>
-  <script defer src="/js/snow.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="18d7b0fd-c5fb-4b2e-a43b-10cc734daa8f"></script>
 
   <style>
@@ -140,7 +140,7 @@ permalink: /portfolio/illustrations
         </button>
       </div>
     </div>
-
+    
     <section class="creations-grid" id="creations-grid">
       <div class="grid-sizer"></div>
 
@@ -151,7 +151,7 @@ permalink: /portfolio/illustrations
           src="illustrations/more-than-any-stupid-song.webp"
           alt="Illustration 2 - more than any stupid song"
           data-page="/portfolio/illustrations/more-than-any-stupid-song"
-          data-title="MORE AN ANY STUPID SONG"
+          data-title="MORE THAN ANY STUPID SONG"
           data-date="04/07/26"
           data-desc="🎨 <strong>Teintes :</strong> Roses, bleus, verts, orange, jaune et mauve<br>
                      ⌛️ <strong>Temps de travail :</strong> 2h<br>
@@ -228,7 +228,7 @@ permalink: /portfolio/illustrations
       </a>
     </div>
 
-    <p>&copy; 2026 Perspikative™. Tous droits réservés.</p>
+    <p>&copy; <span id="year"></span> Perspikative™. Tous droits réservés.</p>
     <p><a href="/mentions-legales" class="footer-link">Mentions légales</a></p>
     <p><a href="/politique-de-confidentialite" class="footer-link">Politique de confidentialité</a></p>
     <p><a href="/help-center" class="footer-link">Centre d'aide</a></p>
