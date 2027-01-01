@@ -23,12 +23,11 @@ permalink: /rechercher
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="/style.css" />
   
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet" />
-  
   <script defer src="/js/nav-liquid-glass.js"></script>
-  <script defer src="/js/snow.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="18d7b0fd-c5fb-4b2e-a43b-10cc734daa8f"></script>
   
   <style>
@@ -387,7 +386,7 @@ permalink: /rechercher
       </a>
     </div>
 
-    <p>&copy; 2026 Perspikative™. Tous droits réservés.</p>
+    <p>&copy; <span id="year"></span> Perspikative™. Tous droits réservés.</p>
     <p><a href="/mentions-legales" class="footer-link">Mentions légales</a></p>
     <p><a href="/politique-de-confidentialite" class="footer-link">Politique de confidentialité</a></p>
     <p><a href="/terms-of-service" class="footer-link">Conditions d'utilisation</a></p>
@@ -397,7 +396,6 @@ permalink: /rechercher
   </footer>
 
 <script>
-    // --- UTILS (Tolérance fautes et accents) ---
     function normalizeText(str) {
       if (!str) return "";
       return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -416,7 +414,6 @@ permalink: /rechercher
       return matrix[b.length][a.length];
     }
 
-    // --- EASTER EGGS ---
     const easterEggs = {
       "caca": { text: "Et merde alors" },
       "kk": { text: "Et merde alors" },
@@ -528,7 +525,6 @@ permalink: /rechercher
       },
     };
 
-    // --- 1. BASE DE DONNÉES ---
     const siteContent = [
       { title: "Accueil", category: "Page", url: "/", tags: "maison home accueil perspikative", img: "/icons/accueil.svg" },
       { title: "Portfolio", category: "Portfolio", url: "/portfolio", tags: "dessin art création illustration projet couleur traditionnel digital peinture aquarelle", img: "/icons/portfolio.svg" },
@@ -638,7 +634,6 @@ permalink: /rechercher
       { title: "Perspika City", category: "Projet", url: "/portfolio/projets#perspika-city", tags: "perspika city ville volante collab", img: "/icons/projets.svg" },
     ];
 
-    // --- 2. MOTEUR ---
     const searchInput = document.getElementById('searchInput');
     const resultsContainer = document.getElementById('searchResults');
     const defaultViews = document.getElementById('defaultViews');
@@ -654,7 +649,6 @@ permalink: /rechercher
     const SEARCH_HISTORY_LIMIT = 5;
     let noResultTimer = null;
 
-    // --- CONTENU POPULAIRE À METTRE EN AVANT ---
     const popularSearches = [
       { title: "Everything's a Sacrifice", icon: "/icons/creations-active.svg", url: "/portfolio/creations/everythings-a-sacrifice" },
       { title: "Portfolio", icon: "/icons/portfolio-active.svg", url: "/portfolio" },
@@ -674,7 +668,6 @@ permalink: /rechercher
       });
     }
 
-    // --- MOTS-CLÉS À METTRE EN AVANT ---
     const keywordSuggestions = ["Dessin", "Concours", "Actus", "Projets"];
 
     function renderKeywords() {
@@ -690,13 +683,12 @@ permalink: /rechercher
       });
     }
 
-    // Lance une recherche à partir d'un terme choisi (historique ou mot-clé)
     function applySearchTerm(term) {
       searchInput.value = term;
       searchBubble.classList.toggle('has-clear', searchInput.value !== '');
       updateInputOverflow();
       requestAnimationFrame(updateInputOverflow);
-      defaultViews.hidden = true; // On cache les vues par défaut
+      defaultViews.hidden = true;
       runSearch(term.toLowerCase(), term);
       addToSearchHistory(term);
       searchInput.focus();
@@ -739,11 +731,9 @@ permalink: /rechercher
         itemBtn.appendChild(label);
         historyList.appendChild(itemBtn);
       });
-      // On cache le bloc historique s'il est vide
       historyContainer.hidden = history.length === 0;
     }
 
-    // --- MOTEUR DE RECHERCHE ---
     function runSearch(query, rawValue) {
       if (noResultTimer) clearTimeout(noResultTimer);
       resultsContainer.innerHTML = '';
@@ -751,7 +741,6 @@ permalink: /rechercher
       
       const searchTerms = cleanQuery.split(/\s+/).filter(t => t.length >= 1);
 
-      // --- UN SEUL BLOC EASTER EGGS ---
       for (let key in easterEggs) {
         if (normalizeText(key) === cleanQuery) {
           const egg = easterEggs[key];
@@ -772,47 +761,34 @@ permalink: /rechercher
 
       if (searchTerms.length === 0) return;
 
-      // Tolérance de faute autorisée en fonction de la longueur du mot recherché.
-      // Plus le mot est court, moins on tolère d'écart (évite les faux positifs sur des mots courts ou du bruit).
       function maxFuzzyDistance(len) {
-        if (len <= 2) return 0;   // pas de flou du tout sur 1-2 caractères
+        if (len <= 2) return 0;  
         if (len <= 4) return 1;
         if (len <= 7) return 2;
         return Math.floor(len / 4);
       }
 
-      // Score de correspondance d'UN terme recherché contre UN item.
-      // Renvoie 0 si aucune correspondance (le terme est alors considéré comme non trouvé).
       function scoreTermAgainstItem(term, titleNorm, titleWords, tagsNorm, categoryNorm) {
         const len = term.length;
 
-        // 1. Le titre commence exactement par le terme (le plus pertinent)
         if (titleNorm.startsWith(term)) return 100;
 
-        // 2. Un mot du titre commence par le terme
         if (titleWords.some(w => w.startsWith(term))) return 80;
 
-        // Pour les recherches d'1 seul caractère, on s'arrête volontairement là (préfixes uniquement),
-        // pour éviter de remonter n'importe quel résultat contenant juste cette lettre.
         if (len === 1) {
           if (tagsNorm.some(t => t.startsWith(term))) return 40;
           if (categoryNorm.startsWith(term)) return 20;
           return 0;
         }
 
-        // 3. Le titre contient le terme (au milieu d'un mot)
         if (titleNorm.includes(term)) return 60;
 
-        // 4. Un tag commence par le terme
         if (tagsNorm.some(t => t.startsWith(term))) return 45;
 
-        // 5. Un tag contient le terme
         if (tagsNorm.some(t => t.includes(term))) return 30;
 
-        // 6. La catégorie commence par le terme
         if (categoryNorm.startsWith(term)) return 20;
 
-        // 7. Tolérance aux fautes de frappe (flou), seulement pour des mots de taille comparable
         if (len >= 3) {
           const maxDist = maxFuzzyDistance(len);
           const candidates = titleWords.concat(tagsNorm);
@@ -842,16 +818,11 @@ permalink: /rechercher
           totalScore += termScore;
         });
 
-        // Exigence stricte : TOUS les mots tapés doivent trouver une correspondance.
-        // Ça évite qu'un mot très commun ("the", "de", "la"...) fasse remonter des résultats
-        // qui ne matchent pas vraiment le reste de la recherche.
         const isValidMatch = matchedTermsCount === searchTerms.length;
         if (!isValidMatch) return { ...item, score: 0 };
 
-        // Bonus si tous les mots d'une recherche multi-mots ont matché (cohérence globale)
         if (searchTerms.length > 1) totalScore += 50;
 
-        // Bonus supplémentaire si le titre commence par la phrase exacte tapée
         if (titleNorm.startsWith(cleanQuery)) totalScore += 40;
 
         return { ...item, score: totalScore };
@@ -904,11 +875,11 @@ permalink: /rechercher
       if (rawValue === '') {
         if (noResultTimer) clearTimeout(noResultTimer);
         resultsContainer.innerHTML = '';
-        defaultViews.hidden = false; // Affiche Populaire + Historique
+        defaultViews.hidden = false; 
         renderSearchHistory();
         return;
       }
-      defaultViews.hidden = true; // Cache Populaire + Historique pendant la recherche
+      defaultViews.hidden = true; 
       runSearch(rawValue.toLowerCase(), e.target.value);
     });
 

@@ -22,14 +22,12 @@ permalink: /login
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
   
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet" />
-  
-  <script defer src="/js/snow.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="18d7b0fd-c5fb-4b2e-a43b-10cc734daa8f"></script>
 
   <style>
-    /* ─── RESET & BASE ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -76,7 +74,6 @@ permalink: /login
       position: relative;
     }
 
-    /* ─── LOGO ─── */
     .logo-wrap {
       position: relative;
       z-index: 1;
@@ -91,7 +88,6 @@ permalink: /login
       filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.06));
     }
 
-    /* ─── CARD ─── */
     .card {
       position: relative;
       z-index: 1;
@@ -106,7 +102,6 @@ permalink: /login
       overflow: hidden;
     }
 
-    /* ─── TABS ─── */
     .tabs {
       position: relative;
       display: grid;
@@ -127,7 +122,6 @@ permalink: /login
       opacity: 0.23;
     }
 
-    /* pastille qui coulisse derrière l'onglet actif */
     .tab-indicator {
       position: absolute;
       top: 8px;
@@ -174,7 +168,6 @@ permalink: /login
       opacity: 1;
     }
 
-    /* ─── PANELS SLIDER ─── */
     .panels-viewport {
       position: relative;
       overflow: hidden;
@@ -198,7 +191,6 @@ permalink: /login
       flex-shrink: 0;
     }
 
-    /* ─── GOOGLE BUTTON ─── */
     .btn-google {
       width: 100%;
       display: flex;
@@ -229,7 +221,6 @@ permalink: /login
 
     .btn-google svg { flex-shrink: 0; }
 
-    /* ─── SEPARATOR ─── */
     .sep {
       display: flex;
       align-items: center;
@@ -250,7 +241,6 @@ permalink: /login
       opacity: 0.3;
     }
 
-    /* ─── FORM ─── */
     .field {
       margin-bottom: 1rem;
     }
@@ -291,7 +281,6 @@ permalink: /login
         0 6px 18px rgba(0, 0, 0, 0.1);
     }
 
-    /* password wrapper */
     .pwd-wrap {
       position: relative;
     }
@@ -324,7 +313,6 @@ permalink: /login
 
     .pwd-toggle:hover .pwd-toggle-icon { opacity: 1; }
 
-    /* ─── EXIGENCES MOT DE PASSE ─── */
     .pwd-requirements {
       max-height: 0;
       opacity: 0;
@@ -391,7 +379,6 @@ permalink: /login
       opacity: 1;
     }
 
-    /* forgot */
     .forgot {
       display: flex;
       justify-content: flex-end;
@@ -409,7 +396,6 @@ permalink: /login
 
     .forgot a:hover { opacity: 0.8; }
 
-    /* ─── PRIMARY BUTTON ─── */
     .btn-primary {
       width: 100%;
       padding: 0.92rem 1rem;
@@ -443,7 +429,6 @@ permalink: /login
     .btn-primary:hover::before { opacity: 1; }
     .btn-primary:active { transform: translateY(0); }
 
-    /* assombri tant que le formulaire n'est pas valide (ex: inscription) */
     .btn-primary:disabled {
       opacity: 0.45;
       filter: saturate(0.6);
@@ -451,14 +436,11 @@ permalink: /login
       pointer-events: none;
     }
 
-    /* loading state */
     .btn-primary.loading {
       pointer-events: none;
       opacity: 0.7;
     }
 
-    /* spinner (repris de .loader-spinner dans style.css, réduit pour tenir
-       discrètement dans un bouton plutôt qu'en plein écran de chargement) */
     .btn-primary .spinner {
       display: none;
       width: 16px;
@@ -474,7 +456,6 @@ permalink: /login
       animation: lb-spin 0.7s cubic-bezier(0.5, 0.12, 0.46, 0.8) infinite;
     }
 
-    /* bout arrondi parfaitement aligné, comme .loader-spinner::after */
     .btn-primary .spinner::after {
       content: "";
       position: absolute;
@@ -494,7 +475,6 @@ permalink: /login
       to   { transform: rotate(360deg); }
     }
 
-    /* ─── ERROR MESSAGE ─── */
     .form-error {
       margin-top: -0.4rem;
       margin-bottom: 0.8rem;
@@ -516,7 +496,6 @@ permalink: /login
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ─── TERMS ─── */
     .terms {
       font-size: 0.86rem;
       color: #ffffff;
@@ -536,7 +515,6 @@ permalink: /login
 
     .terms a:hover { text-decoration: none; opacity: 1; }
 
-    /* ─── FOOTER LINK ─── */
     .back-home {
       position: relative;
       z-index: 1;
@@ -557,7 +535,6 @@ permalink: /login
 
     .back-home img:hover { transform: translateX(-2px); opacity: 1; }
 
-    /* ─── ÉCRAN "VÉRIFIE TON MAIL" (masque le form d'inscription) ─── */
     .verify-view {
       display: none;
       text-align: center;
@@ -639,7 +616,6 @@ permalink: /login
       text-decoration: none;
     }
 
-    /* ─── BANNIÈRE D'INFO (ex: "adresse vérifiée ✓") ─── */
     .info-banner {
       display: none;
       align-items: center;
@@ -665,7 +641,6 @@ permalink: /login
       stroke: var(--teal-3);
     }
 
-    /* ─── ÉTAT "COMPLÉTER LE PROFIL" (remplace toute la card, pas d'onglets) ─── */
     .complete-profile-card {
       display: none;
       position: relative;
@@ -729,7 +704,6 @@ permalink: /login
       padding: 0 2rem 2rem 2rem;
     }
 
-    /* préfixe @ dans le champ username */
     .field.at-field {
       position: relative;
     }
@@ -766,7 +740,6 @@ permalink: /login
       margin-top: 0.3rem;
     }
 
-    /* ─── RESPONSIVE ─── */
     @media (max-width: 480px) {
       .panel { padding: 1.5rem 1.4rem 1.8rem; }
       .logo-wrap img { width: 66px; height: 66px; }
@@ -1008,7 +981,6 @@ permalink: /login
   provider.addScope('email');
   provider.addScope('profile');
 
-  // ─── HELPERS GÉNÉRAUX ───
   function showError(el, msg) {
     el.textContent = msg;
     el.classList.add('visible');
@@ -1037,7 +1009,6 @@ permalink: /login
     return map[code] || 'Une erreur est survenue. Réessaie.';
   }
 
-  // ─── TABS ───
   const tabsWrap    = document.getElementById('tabsWrap');
   const tabLogin    = document.getElementById('tab-login');
   const tabRegister = document.getElementById('tab-register');
@@ -1051,13 +1022,10 @@ permalink: /login
     viewport.style.height = panel.offsetHeight + 'px';
   }
 
-  // hauteur initiale (panneau connexion affiché par défaut), sans transition au chargement
   viewport.style.transition = 'none';
   setViewportHeight(panelLogin);
   requestAnimationFrame(() => { viewport.style.transition = ''; });
 
-  // recalcule une fois que tout est bien en place (polices, layout mobile pas encore stabilisé
-  // au tout premier rendu), pour éviter que le panel reste replié sur lui-même au chargement
   function recalcCurrentHeight() {
     const isRegister = track.classList.contains('show-register');
     setViewportHeight(isRegister ? panelRegister : panelLogin);
@@ -1082,7 +1050,6 @@ permalink: /login
   tabLogin.addEventListener('click', () => switchTab(false));
   tabRegister.addEventListener('click', () => switchTab(true));
 
-  // recalcule la hauteur si la fenêtre est redimensionnée (rotation mobile, etc.)
   window.addEventListener('resize', () => {
     const isRegister = track.classList.contains('show-register');
     setViewportHeight(isRegister ? panelRegister : panelLogin);
@@ -1095,7 +1062,6 @@ permalink: /login
     if (Math.abs(dx) > 50) switchTab(dx < 0);
   }, { passive: true });
 
-  // ─── PASSWORD TOGGLE ───
   document.querySelectorAll('.pwd-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
       const input  = document.getElementById(btn.dataset.target);
@@ -1109,13 +1075,12 @@ permalink: /login
     });
   });
 
-  // ─── ÉCRAN "VÉRIFIE TON MAIL" (masque le formulaire d'inscription) ───
   const registerForm  = document.getElementById('registerForm');
   const registerError = document.getElementById('registerError');
   const verifyView       = document.getElementById('verifyView');
   const verifySentEmail  = document.getElementById('verifySentEmail');
   const resendVerifyBtn  = document.getElementById('resendVerifyBtn');
-  let pendingVerifyUser = null; // utilisateur fraîchement créé, avant signOut
+  let pendingVerifyUser = null;
   let verifyCooldown = false;
 
   function showVerifyView(email) {
@@ -1125,7 +1090,6 @@ permalink: /login
     recalcCurrentHeight();
   }
 
-  // ─── EXIGENCES MOT DE PASSE (inscription) ───
   const regEmailInput    = document.getElementById('reg-email');
   const regPwdInput      = document.getElementById('reg-pwd');
   const pwdRequirements  = document.getElementById('pwdRequirements');
@@ -1160,12 +1124,6 @@ permalink: /login
     return checks;
   }
 
-  // Le bouton "Créer mon compte" reste assombri (disabled) tant que l'e-mail
-  // n'est pas valide OU que le mot de passe ne remplit pas toutes les
-  // exigences — c'est-à-dire tant qu'il y a une erreur, quelle qu'elle soit.
-  // On revalide aussi ici emailTakenFlag : si Firebase a répondu
-  // "auth/email-already-in-use" au dernier essai, on garde le bouton
-  // désactivé jusqu'à ce que l'utilisateur modifie l'adresse saisie.
   let emailTakenFlag = false;
 
   function updateRegisterFormValidity() {
@@ -1175,25 +1133,18 @@ permalink: /login
   }
 
   regEmailInput.addEventListener('input', () => {
-    // toute modification de l'e-mail invalide le flag "déjà utilisé" du
-    // précédent essai : on laisse une nouvelle chance tant qu'il n'a pas
-    // été re-vérifié auprès de Firebase (au prochain submit)
     emailTakenFlag = false;
     clearError(registerError);
     updateRegisterFormValidity();
   });
 
   let pwdReqHeightTimer = null;
-  const PWD_REQ_TRANSITION_MS = 400; // légèrement au-dessus de --transition (0.38s) par sécurité
+  const PWD_REQ_TRANSITION_MS = 400; 
 
   function showPwdRequirements() {
     if (pwdRequirements.classList.contains('visible')) return;
     pwdRequirements.classList.add('visible');
     clearTimeout(pwdReqHeightTimer);
-    // Recalcul immédiat pour amorcer l'agrandissement dès le premier frame,
-    // puis recalcul final une fois la transition max-height/opacity terminée
-    // pour obtenir la hauteur exacte (sinon le panel s'arrête trop tôt,
-    // avant que la checklist ait fini de prendre toute sa place).
     recalcCurrentHeight();
     requestAnimationFrame(() => requestAnimationFrame(recalcCurrentHeight));
     pwdReqHeightTimer = setTimeout(recalcCurrentHeight, PWD_REQ_TRANSITION_MS);
@@ -1202,16 +1153,10 @@ permalink: /login
   function hidePwdRequirements() {
     if (!pwdRequirements.classList.contains('visible')) return;
     pwdRequirements.classList.remove('visible');
-    // Même logique inverse : la checklist commence tout juste à se refermer
-    // (max-height/opacity encore en transition), donc on attend la fin de sa
-    // transition avant de rétrécir le panel — sinon le panel se referme
-    // instantanément pendant que le texte est encore visible, ce qui crée un
-    // vide bizarre le temps que le contenu finisse de disparaître.
     clearTimeout(pwdReqHeightTimer);
     pwdReqHeightTimer = setTimeout(recalcCurrentHeight, PWD_REQ_TRANSITION_MS);
   }
 
-  // État initial : e-mail et mot de passe vides → bouton désactivé
   updateRegisterFormValidity();
 
   regPwdInput.addEventListener('focus', () => {
@@ -1221,14 +1166,12 @@ permalink: /login
   regPwdInput.addEventListener('input', () => {
     updatePwdRequirementsUI();
     updateRegisterFormValidity();
-    // dès qu'il y a du texte, la checklist reste visible même après un blur
     if (regPwdInput.value.length > 0) {
       showPwdRequirements();
     }
   });
 
   regPwdInput.addEventListener('blur', () => {
-    // ne se cache que si le champ est vide (sinon elle reste affichée)
     if (regPwdInput.value.length === 0) {
       hidePwdRequirements();
     }
@@ -1259,21 +1202,15 @@ permalink: /login
         url: 'https://perspikative.com/login'
       });
     } catch (err) {
-      // on ignore silencieusement (le cooldown reste, l'UI ne change pas)
     }
   });
 
-  // ─── CONNEXION ───
   const loginForm     = document.getElementById('loginForm');
   const loginError    = document.getElementById('loginError');
   const loginEmailInput = document.getElementById('login-email');
   const loginPwdInput   = document.getElementById('login-pwd');
   const loginBtn         = loginForm.querySelector('.btn-primary');
 
-  // Le bouton "Se connecter" reste assombri tant que l'e-mail n'est pas
-  // valide ou que le mot de passe est vide — pas de vérification de
-  // conformité ici (contrairement à l'inscription) puisqu'un mot de passe
-  // existant peut avoir été créé avant l'ajout de ces règles.
   function updateLoginFormValidity() {
     const emailOk = isValidEmail(loginEmailInput.value.trim());
     const pwdOk   = loginPwdInput.value.length > 0;
@@ -1298,9 +1235,6 @@ permalink: /login
     try {
       const credential = await signInWithEmailAndPassword(auth, email, pwd);
 
-      // Compte pas encore vérifié : on le renvoie vers l'écran d'attente
-      // plutôt que de le laisser entrer (garde-fou côté connexion, symétrique
-      // à l'inscription qui bloque déjà tant que l'e-mail n'est pas confirmé).
       if (!credential.user.emailVerified) {
         pendingVerifyUser = credential.user;
         switchTab(true);
@@ -1317,7 +1251,6 @@ permalink: /login
     }
   });
 
-  // ─── INSCRIPTION ───
   registerForm.addEventListener('submit', async e => {
     e.preventDefault();
     clearError(registerError);
@@ -1339,8 +1272,6 @@ permalink: /login
       pendingVerifyUser = credential.user;
       showVerifyView(email);
 
-      // On déconnecte tout de suite : impossible d'utiliser le compte tant
-      // que l'adresse n'est pas confirmée (cf. garde côté connexion ci-dessus).
       await signOut(auth);
 
       setLoading(btn, false);
@@ -1354,7 +1285,6 @@ permalink: /login
     }
   });
 
-  // ─── GOOGLE (bypass vérification : e-mail Google déjà digne de confiance) ───
   async function handleGoogle() {
     try {
       const credential = await signInWithPopup(auth, provider);
@@ -1370,10 +1300,6 @@ permalink: /login
   document.getElementById('googleLoginBtn').addEventListener('click', handleGoogle);
   document.getElementById('googleRegisterBtn').addEventListener('click', handleGoogle);
 
-  // ─── APRÈS CONNEXION RÉUSSIE : PROFIL DÉJÀ COMPLET ? ───
-  // Si users/{uid} a déjà un username, le compte est finalisé → accueil.
-  // Sinon (première connexion après vérif e-mail, ou 1re connexion Google),
-  // on affiche l'étape "compléter le profil" directement sur cette page.
   async function routeAfterAuth(user) {
     try {
       const snap = await getDoc(doc(db, 'users', user.uid));
@@ -1387,7 +1313,6 @@ permalink: /login
     showCompleteProfile(user);
   }
 
-  // ─── ÉTAT "COMPLÉTER LE PROFIL" ───
   const completeProfileCard  = document.getElementById('completeProfileCard');
   const completeProfileForm  = document.getElementById('completeProfileForm');
   const completeProfileError = document.getElementById('completeProfileError');
@@ -1406,9 +1331,6 @@ permalink: /login
   ]);
   const USERNAME_REGEX = /^[a-z0-9_]{3,20}$/;
 
-  // Avatar par défaut à la création de compte, quel que soit le moyen
-  // (email/mdp ou Google) — on ne reprend jamais la photo Google.
-  // Garde cette valeur synchronisée avec DEFAULT_AVATAR dans profile.js.
   const DEFAULT_AVATAR = '/pics/assets/pfp/1.webp';
   let completeProfileUser = null;
   let usernameCheckToken = 0;
@@ -1436,7 +1358,6 @@ permalink: /login
     return snap.data().uid !== ownUid;
   }
 
-  // Réservation atomique (même logique que profile.js : tout ou rien).
   async function saveUsername(uid, newUsername, newUsernameDisplay) {
     const newRef  = doc(db, "usernames", newUsername);
     const userRef = doc(db, "users", uid);
@@ -1501,13 +1422,8 @@ permalink: /login
     const backHomeLink = document.getElementById('backHomeLink');
     if (backHomeLink) backHomeLink.style.display = 'none';
 
-    // pré-remplissage sympa : partie locale de l'e-mail comme suggestion,
-    // et displayName existant (ex: venant de Google) si présent
     if (!cpUsernameInput.value && user.email) {
       cpUsernameInput.value = normalizeUsername(user.email.split('@')[0]).replace(/[^a-z0-9_]/g, '').slice(0, 20);
-      // Le .value programmatique ne déclenche pas 'input' : on force la
-      // vérification de dispo pour que le statut (Disponible ✓ / pris)
-      // soit à jour même si l'utilisateur ne touche pas au champ.
       cpUsernameInput.dispatchEvent(new Event('input', { bubbles: true }));
     }
     if (!cpDisplayNameInput.value) {
@@ -1531,39 +1447,21 @@ permalink: /login
 
     setLoading(btn, true);
     try {
-      // Le usernameDisplay correspond au champ "Nom affiché" (newDisplayName),
-      // pas à la casse du champ "Nom d'utilisateur" (rawUsername) — les deux
-      // champs sont indépendants (même logique que profile.js).
       await saveUsername(completeProfileUser.uid, normalized, newDisplayName);
       await updateProfile(completeProfileUser, { displayName: newDisplayName });
 
-      // Photo de profil : on ne reprend JAMAIS la photo Google/Auth. Tout
-      // le monde démarre avec l'avatar par défaut (/pics/assets/pfp/1.webp),
-      // SAUF si un photoURL a déjà été positionné à la main dans
-      // publicProfiles/{uid} (ex: photo perso pour le compte admin) —
-      // dans ce cas on le laisse tel quel plutôt que de l'écraser.
       const existingPublicSnap = await getDoc(doc(db, 'publicProfiles', completeProfileUser.uid));
       const existingPhotoURL = existingPublicSnap.exists() ? existingPublicSnap.data().photoURL : null;
       const finalPhotoURL = existingPhotoURL || DEFAULT_AVATAR;
 
-      // On aligne aussi le photoURL du compte Auth (Firebase Authentication)
-      // sur cette même valeur, pour que profile.js (qui lit currentUser.photoURL)
-      // affiche la bonne photo dès l'ouverture de la page profil.
       await updateProfile(completeProfileUser, { photoURL: finalPhotoURL });
 
-      // Profil public minimal (username + usernameDisplay + photoURL
-      // uniquement, JAMAIS displayName), lisible par tous même si le profil
-      // complet reste privé — c'est ce que consultent les commentaires et
-      // la page /@username pour rester à jour (voir aussi profile.js).
       await setDoc(doc(db, 'publicProfiles', completeProfileUser.uid), {
         username: normalized,
         usernameDisplay: newDisplayName,
         photoURL: finalPhotoURL
       }, { merge: true });
 
-      // Vérification post-écriture : évite un / trompeur si la transaction
-      // a échoué silencieusement (ex: règle Firestore qui bloque sans lever
-      // d'erreur explicite côté client à cause d'un cache local optimiste).
       const verifySnap = await getDoc(doc(db, 'users', completeProfileUser.uid));
       if (!verifySnap.exists() || !verifySnap.data().username) {
         console.error('Le pseudo ne semble pas avoir été sauvegardé :', verifySnap.data());
@@ -1584,11 +1482,6 @@ permalink: /login
     }
   });
 
-  // ─── RETOUR DEPUIS LE LIEN DE VÉRIFICATION (?verified=1&email=...) ───
-  // auth-handler.js redirige ici une fois l'e-mail confirmé. L'utilisateur
-  // a été déconnecté après l'inscription, donc on ne peut pas le reconnecter
-  // automatiquement : on pré-remplit juste son e-mail pour lui éviter de le
-  // retaper, il n'a plus qu'à entrer son mot de passe.
   (function handleVerifiedReturn() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('verified') !== '1') return;
@@ -1609,7 +1502,6 @@ permalink: /login
       loginForm.password.focus();
     }
 
-    // Nettoie l'URL pour éviter de réafficher la bannière au refresh
     const cleanUrl = window.location.origin + window.location.pathname;
     window.history.replaceState({}, '', cleanUrl);
   })();

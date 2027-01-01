@@ -22,12 +22,11 @@ permalink: /contact
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="/style.css" />
   
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet" />
-  
   <script defer src="/js/nav-liquid-glass.js"></script>
-  <script defer src="/js/snow.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="18d7b0fd-c5fb-4b2e-a43b-10cc734daa8f"></script>
 </head>
 
@@ -108,15 +107,16 @@ permalink: /contact
   <main>
     <div class="contact-container">
 
-      <!-- Rond avec image -->
       <div class="profile-image">
-        <img src="/pics/assets/social-icon.webp" alt="Perspikative">
+        <a href="/@perspikative" target="_blank">
+          <img src="/pics/assets/social-icon.webp" alt="Perspikative">
+        </a>
       </div>
 
-      <!-- Titre -->
-      <h1 class="profile-title">Perspikative</h1>
+      <h1 class="profile-title">
+        <a href="/@perspikative">Perspikative</a>
+      </h1>
 
-      <!-- Logos horizontaux -->
       <div class="social-logos">
         <a href="https://linktr.ee/perspikative" target="_blank" rel="noopener">
           <img src="/icons/linktree.svg" alt="Linktree">
@@ -135,7 +135,6 @@ permalink: /contact
         </a>
       </div>
 
-      <!-- Mail -->
       <div class="contact-mail">
         <a href="mailto:perspikative@gmail.com">
           <img src="/icons/contact-active.svg" alt="Mail">
@@ -143,7 +142,6 @@ permalink: /contact
         </a>
       </div>
 
-      <!-- Boutons glassmorphism -->
       <div class="social-buttons">
         <a href="https://linktr.ee/perspikative" target="_blank" rel="noopener">
           <div class="social-button">
@@ -213,7 +211,7 @@ permalink: /contact
       </a>
     </div>
         
-    <p>&copy; 2026 Perspikative™. Tous droits réservés.</p>
+    <p>&copy; <span id="year"></span> Perspikative™. Tous droits réservés.</p>
     <p><a href="/mentions-legales" class="footer-link">Mentions légales</a></p>
     <p><a href="/politique-de-confidentialite" class="footer-link">Politique de confidentialité</a></p>
     <p><a href="/terms-of-service" class="footer-link">Conditions d'utilisation</a></p>

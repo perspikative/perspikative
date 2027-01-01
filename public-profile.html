@@ -29,12 +29,11 @@ permalink: /@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="/style.css" />
-  
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet" />
 
   <script defer src="/js/nav-liquid-glass.js"></script>
-  <script defer src="/js/snow.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="18d7b0fd-c5fb-4b2e-a43b-10cc734daa8f"></script>
 
 <style>
@@ -144,7 +143,7 @@ permalink: /@
 
   .pp-username {
     font-family: 'Rubik', sans-serif;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 1.1rem;
     color: rgba(255, 255, 255, 0.55);
     width: 100%;
@@ -155,7 +154,7 @@ permalink: /@
 
   .pp-bio {
     font-family: 'Rubik', sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     font-size: 1.05rem;
     line-height: 1.4;
     color: rgba(255, 255, 255, 0.85);
@@ -178,12 +177,10 @@ permalink: /@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(250, 250, 250, 0.05);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 25px;
     padding: 8px 16px;
-    box-shadow:
-      inset 0 0 16px rgba(255, 255, 255, 0.16),
-      0 8px 24px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
   }
 
   .pp-since::before {
@@ -208,7 +205,6 @@ permalink: /@
     .pp-name { font-size: 1.8rem; }
   }
 
-  /* ===== SKELETONS DE CHARGEMENT (comme profile.html) ===== */
   #ppName,
   #ppUsername {
     position: relative;
@@ -282,7 +278,6 @@ permalink: /@
     opacity: 1;
   }
 
-  /* Photo : masque circulaire superposé à l'image */
   .skeleton-avatar {
     position: absolute;
     inset: 0;
@@ -342,7 +337,6 @@ permalink: /@
     }
   }
 
-  /* Bio : deux barres qui réservent la place du texte */
   #ppBio .skeleton-bar {
     position: absolute;
     left: 0;
@@ -395,7 +389,6 @@ permalink: /@
     #ppBio .skeleton-bar::after { animation: none; }
   }
 
-  /* ===== Apparition en fondu quand les infos ont chargé ===== */
   .pp-since:not(.is-loaded) {
     opacity: 0;
   }
@@ -404,12 +397,10 @@ permalink: /@
     animation: ppFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 
-  /* Nom et username : simple fondu, sans mouvement */
   .pp-revealed-fade {
     animation: ppFadeOnly 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 
-  /* "Perspikativeur depuis" : même montée que la bio, mais en décalé */
   .pp-since.pp-revealed {
     animation-delay: 0.25s;
   }
@@ -429,7 +420,6 @@ permalink: /@
     .pp-revealed-fade { animation: none; }
   }
 
-  /* ===== État privé / 404 ===== */
   .pp-state {
     display: flex;
     flex-direction: column;
@@ -552,12 +542,10 @@ permalink: /@
 
   <div class="pp-page">
 
-    <!-- Chargement -->
     <div class="pp-loading" id="ppLoading" hidden>
       <div class="lb-spinner"></div>
     </div>
 
-    <!-- Profil public trouvé -->
     <div class="pp-card" id="ppCard">
       <div class="pp-pic-wrapper">
         <span class="skeleton-bar skeleton-avatar" aria-hidden="true"></span>
@@ -576,7 +564,6 @@ permalink: /@
       </div>
     </div>
     
-    <!-- Profil privé -->
     <div class="pp-state" id="ppPrivate" hidden>
       <div class="pp-state-icon">
         <img src="/icons/confidentialite.svg" alt="Profil privé" style="width: 54px; height: 54px; display: block; margin: 0 auto;">
@@ -606,7 +593,7 @@ permalink: /@
       </a>
     </div>
 
-    <p>&copy; 2026 Perspikative™. Tous droits réservés.</p>
+    <p>&copy; <span id="year"></span> Perspikative™. Tous droits réservés.</p>
     <p><a href="/mentions-legales" class="footer-link">Mentions légales</a></p>
     <p><a href="/politique-de-confidentialite" class="footer-link">Politique de confidentialité</a></p>
     <p><a href="/terms-of-service" class="footer-link">Conditions d'utilisation</a></p>
